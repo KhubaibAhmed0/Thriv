@@ -65,6 +65,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Audit F-45: stop advertising the framework version.
   poweredByHeader: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   images: {
     remotePatterns: [
       {
