@@ -1,31 +1,31 @@
 # Thriv shop
 
-The shop now follows the Ralph Lauren collection-page reference requested on 21 October 2026. The previous Anton/editorial shop composition is superseded. Scope: localhost only; homepage and other shopping-route bodies retain their design.
+The shop extends the approved landing-page identity. Its mode is Operate: help customers find, inspect, save, and add real catalogue pieces.
 
 ## Direction contract
 
-**Thesis:** A restrained fashion catalogue led by a wide collection banner, serif typography, large square-edged photographs and a compact shopping interface.
+**Thesis:** A spacious editorial collection with clear product browsing. Remove the enclosing beige card treatment and the long row of competing category pills.
 
-**Own-world:** White catalogue ground, navy `#061F35` text and delivery strip, denim `#1C2431` placeholder banner, neutral `#EEEDEA` photo panels, locally hosted Libre Caslon Display headings/product titles and existing Inter supporting text. The shop has its own overlay-header and white-footer variants; shared branding and links remain Thriv's.
+**Own-world:** Inherit cream `#F5F3F0`, neutral photo panels `#E5E3DF`, denim `#1C2431`, pale denim `#CCD7DD`, Inter supporting copy, and locally hosted Anton display headings. Use subtle rounded panels, thin rules, and restrained pill controls.
 
 **Story:** Understand the denim/graphic-tee offer, choose a category, refine by brand/fit/condition, inspect a piece or save it, then add the fixed denim size or a chosen tee size to the existing cart.
 
-**First viewport:** Delivery strip and overlay wordmark/navigation above a wide banner. Left-aligned breadcrumb, collection heading, expandable description and outlined category pills. Below: slim results/filter bar and a three-column grid with 1px horizontal gutters and 3:4 media. Mobile uses two columns and horizontally scrollable category pills.
+**First viewport:** Large left-aligned CURATED DROPS heading with short copy to the right. Three counted category tabs, saved-items link, compact search/filter/sort controls, and a three-column product grid. Mobile stacks the introduction and uses two product columns.
 
-**Form:** Follow the supplied reference directly. Filter & Sort opens a native right-side modal drawer, half-width on desktop and full-width on mobile, with sorting, search, category, size, style, brand and condition. Existing URL state, browser history, saved pieces, stock rules and size-aware quick add remain. Show 30 products initially with View more/View All controls.
+**Form:** Direct extension of the established storefront. Filters expand inline, keeping their context. URL parameters preserve search, categories, filters, sorting, and browser history. Neutral labelled media stays reserved until supplied photography is available. No new visual-world selection or generated imagery.
 
-**Finish:** Run build, TypeScript and ESLint, review code, then compare desktop/mobile renders and interactions against the reference when browser access is available. Keep all changes local.
+**Finish:** Verify desktop and mobile renders, keyboard/focus feedback, filter combinations, save/cart persistence, fixed denim quantity, tee size choice, empty/error/loading states, and image failure. Review against the existing homepage system; leave the work on localhost.
 
 ## Implementation boundaries
 
 - Homepage and other catalogue-card consumers keep their current composition.
-- Preserve the current server-rendered initial catalogue and error status, static revalidation, isolated URL-query Suspense bridge, and API retry. No database/backend/cache redesign.
+- `/api/products` remains authoritative; no client seed catalogue before loading or on failure.
 - Existing cart/wishlist providers, stock checks, price formatting, and quick-add logic remain in use.
-- Product photography uses the centralized `data/homepage.ts` mappings or catalogue images. The collection banner is mapped in `data/shop.ts`. No replacement photography is fetched.
-- Reduced motion, native dialog focus trapping/Escape, native filter selects, visible focus, 44px actions, and polite result announcements remain available.
+- Product photography uses the centralized `data/homepage.ts` mappings or catalogue images. No replacement photography is fetched.
+- Reduced motion, native filter selects, visible focus, 44px actions, and polite result announcements remain available.
 
 ## Verification
 
-The reference's desktop banner, grid, product details and open filter drawer were inspected in the browser. Localhost browser observation was explicitly blocked by browser security policy; do not claim visual, responsive or browser-interaction verification of this replacement. Owner screenshots are needed for the final visual pass. Earlier screenshot/interaction results applied to the superseded design. Photographs remain labelled placeholders until supplied.
+Desktop/mobile screenshots checked at 1440, 1024, 768, 390, and 375px; 320px reflow also has no horizontal overflow. Browser checks passed for combined filters, sorting, search/back navigation, saved-item persistence, denim cart persistence/quantity one, tee size selection and focus restoration, sold-out controls, loading, empty/error/retry, and failed-image layout. Homepage, wishlist, cart, and checkout smoke checks returned 200 without runtime errors.
 
-TypeScript, targeted ESLint, and the production build passed. The final build had catalogue network access and generated the actual product routes successfully. Independent code review found no material defects; it did not substitute for visual/runtime verification. No GitHub push or deployment was performed.
+Production build, TypeScript, and ESLint passed. Independent finish review: ship for localhost. Impeccable's automated detector was unavailable because its engine is not installed; direct code and rendered-browser review was used. Product photographs remain intentionally labelled placeholders until supplied.
