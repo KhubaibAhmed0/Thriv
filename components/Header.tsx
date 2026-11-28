@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { useCart } from '@/components/CartProvider';
@@ -38,7 +39,9 @@ export function Header() {
         <button ref={menuButton} type="button" className="store-icon store-menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="store-mobile-menu" onClick={() => { setMenuOpen(!menuOpen); setSearchOpen(false); }}>
           {menuOpen ? <X size={21} strokeWidth={1.5} /> : <Menu size={21} strokeWidth={1.5} />}
         </button>
-        <Link href="/" className="store-wordmark" onClick={closePanels} aria-label="Thriv home">thriv<span>.pk</span></Link>
+        <Link href="/" className="store-wordmark" onClick={closePanels} aria-label="Thriv home">
+          <Image src="/images/thriv-logo.png" alt="THRIV." width={614} height={160} priority className="store-wordmark-img" />
+        </Link>
         <nav className="store-desktop-nav" aria-label="Main navigation">{nav.map(({ href, label }) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={closePanels}>{label}</Link>)}</nav>
         <div className="store-header-actions">
           <form className="store-inline-search" role="search" aria-label="Search the shop" onSubmit={(event) => {
