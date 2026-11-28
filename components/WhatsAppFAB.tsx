@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { usePathname } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import { useCurrentProduct } from '@/lib/currentProduct';
+import { useResolvedPathname } from '@/lib/useResolvedPathname';
 
 const WHATSAPP_NUMBER = '923248188616';
 const GENERIC_MESSAGE = 'Hello Thriv! I have a question about an item.';
@@ -12,17 +12,17 @@ const GENERIC_MESSAGE = 'Hello Thriv! I have a question about an item.';
 const COMPACT_PREFIXES = ['/shop', '/cart', '/checkout', '/order'];
 
 export function WhatsAppFAB() {
-  const pathname = usePathname();
+  const pathname = useResolvedPathname();
   const currentProduct = useCurrentProduct();
 
-  if (pathname === '/' || pathname?.startsWith('/admin')) {
+  if (!pathname || pathname === '/' || pathname.startsWith('/admin')) {
     return null;
   }
 
-  const onProductPage = pathname?.startsWith('/product/');
+  const onProductPage = pathname.startsWith('/product/');
   const compact =
     onProductPage ||
-    COMPACT_PREFIXES.some((prefix) => pathname?.startsWith(prefix));
+    COMPACT_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
   // On a PDP, pre-fill the chat with the exact piece (audit F-75).
   const message =

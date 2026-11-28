@@ -18,6 +18,7 @@ export function Header() {
   const searchButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const home = pathname === '/';
+  const shop = pathname === '/shop';
 
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
@@ -32,7 +33,7 @@ export function Header() {
   if (pathname?.startsWith('/admin')) return null;
   const closePanels = () => { setMenuOpen(false); setSearchOpen(false); };
   return (
-    <header className="store-header">
+    <header className={`store-header${shop ? ' store-header-shop' : ''}`}>
       <a href={home ? '#main-content' : '#store-content'} className="store-skip-link">Skip to content</a>
       <div className="store-header-inner">
         <button ref={menuButton} type="button" className="store-icon store-menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="store-mobile-menu" onClick={() => { setMenuOpen(!menuOpen); setSearchOpen(false); }}>

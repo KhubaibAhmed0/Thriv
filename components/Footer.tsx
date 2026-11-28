@@ -1,14 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { ArrowUpRight, AtSign, MessageCircle } from 'lucide-react';
+import { useResolvedPathname } from '@/lib/useResolvedPathname';
 
 export function Footer() {
-  const pathname = usePathname();
+  const pathname = useResolvedPathname();
   if (pathname?.startsWith('/admin')) return null;
   return (
-    <footer className={`store-footer ${pathname === '/' ? 'store-footer-home' : ''}`}>
+    <footer className={`store-footer ${pathname === '/' ? 'store-footer-home' : ''}${pathname === '/shop' ? ' store-footer-shop' : ''}`}>
       <div className="store-footer-panel">
         <h2 className="sr-only">Thriv links and contact</h2>
         <div className="store-footer-top">
